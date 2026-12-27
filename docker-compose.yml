@@ -31,6 +31,9 @@ services:
     - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY:?WIREGUARD_PRIVATE_KEY missing — see .env.example}
     - WIREGUARD_ADDRESSES=${WIREGUARD_ADDRESS:?WIREGUARD_ADDRESS missing — see .env.example}
     - SERVER_COUNTRIES=${VPN_COUNTRY:-Switzerland}
+    # Optional pin to servers in that country that support port forwarding (all three filters apply);
+    # empty means any such server.
+    - SERVER_HOSTNAMES=${VPN_SERVER_HOSTNAMES:-}
     # Health checks target IPs, not hostnames: gluetun's default targets resolve through its OWN DNS
     # at 127.0.0.1:53, so a resolver hiccup fails liveness while the tunnel is healthy. Port 443 still
     # does a full TLS handshake, so it stays a real end-to-end check, and tunnel enforcement is
