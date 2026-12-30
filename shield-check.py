@@ -439,9 +439,12 @@ def evaluate(profile: Profile, snap: Snapshot, serial: str) -> list[Finding]:
     for ns, lists in profile.components.items():
         for key, wanted in lists.items():
             have = parse_component_list(snap.settings[(ns, key)])
-            have_norm = {normalize_component(c) for c in have}
+            # Android may append ";<subtype id>" to an entry: ignored here, kept in the hint.
+            have_norm = {normalize_component(c.partition(";")[0]) for c in have}
             missing = [c for c in wanted if normalize_component(c) not in have_norm]
-            merged = shlex.quote(":".join([*have, *(normalize_component(c) for c in missing)]))
+            merged = ":".join([*have, *(normalize_component(c) for c in missing)])
+            # Quoted twice: `adb shell` hands its arguments to a second shell on the device.
+            merged = shlex.quote(shlex.quote(merged))
             for component in missing:
                 add(f"component_lists.{ns}.{key}: missing {component}",
                     f"{adb} settings put {ns} {key} {merged}")

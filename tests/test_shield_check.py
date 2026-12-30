@@ -13,6 +13,7 @@ import copy
 import fcntl
 import json
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -528,6 +529,39 @@ def test_missing_component_is_a_finding_and_extra_components_are_fine():
     assert findings[0].hint.endswith(
         "settings put secure enabled_input_methods "
         "other.ime/other.ime.Ime:more/.Stuff:com.example.ime/com.example.ime.Ime")
+
+
+IME_WITH_IDS = "com.example.ime/.Ime;-921088104;1819490062"
+
+
+@pytest.mark.parametrize("value", [
+    IME_WITH_IDS,
+    "com.example.other/.Other:" + IME_WITH_IDS,
+    "com.example.other/.Other;123:com.example.ime/com.example.ime.Ime",
+])
+def test_component_with_subtype_ids_counts_as_present(value):
+    findings = sc.evaluate(
+        PROFILE, snap(OK_INSTALLED, settings={("secure", "enabled_input_methods"): value}), LIVING)
+    assert IME_MISSING not in texts(findings)
+
+
+def test_hint_for_a_missing_component_preserves_subtype_ids_through_both_shells():
+    have = "com.example.other/.Other;-921088104;1819490062:com.example.more/.More"
+    findings = sc.evaluate(
+        PROFILE, snap(OK_INSTALLED, settings={("secure", "enabled_input_methods"): have}), LIVING)
+    assert texts(findings) == [IME_MISSING]
+
+    def shell_words(command):
+        lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+        lexer.whitespace_split = True
+        return list(lexer)
+
+    # The local shell splits the hint; adb joins the rest for the device shell to split again.
+    local = shell_words(findings[0].hint)
+    assert local[:4] == ["adb", "-s", LIVING, "shell"]
+    assert shell_words(" ".join(local[4:])) == [
+        "settings", "put", "secure", "enabled_input_methods",
+        have + ":com.example.ime/com.example.ime.Ime"]
 
 
 def test_unset_component_list_misses_every_listed_component():
