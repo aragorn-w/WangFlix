@@ -592,7 +592,7 @@ wheels = [
 
 [[package]]
 name = "huggingface-hub"
-version = "2.8.0"
+version = "2.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -605,9 +605,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6a/8f/690d128b12a6b6fca6d296e503808bbcf39112ca89f374d524dfa186992e/huggingface_hub-2.8.0.tar.gz", hash = "sha256:4c14389247457225fa4f2eddbf59d39ec7fa5dcaec3d5d3aa641df19f443fa3e", size = 1098670, upload-time = "2026-12-17T11:32:06.878Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/35/cd/354955ee4d70891dbca64a31c77fdf0b22cb7eed2e19598f657a3f885562/huggingface_hub-2.9.0.tar.gz", hash = "sha256:08e97630ce5248b617c0a686a3be71763c64a2722e985866a8100efccb8ea68e", size = 1106505, upload-time = "2026-12-30T15:47:17.735Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3f/46/7eaf352186f0255785a32016ea418f1f8a835b660a91c2cf14af70474ed5/huggingface_hub-2.8.0-py3-none-any.whl", hash = "sha256:e70940e7dda7b2c49d5bfe521d380501322ba9b96c33745318ffd902793c5ad6", size = 874943, upload-time = "2026-12-17T11:32:04.973Z" },
+    { url = "https://files.pythonhosted.org/packages/71/52/67a74cc89ddb5019e76c161f50a813f3d5fc77dbe173c933bc87902d8e83/huggingface_hub-2.9.0-py3-none-any.whl", hash = "sha256:ef7a99c29ce9320f07957d608362496454dfaf1700d3e924d6a663ca762b3a35", size = 880825, upload-time = "2026-12-30T15:47:15.847Z" },
 ]
 
 [[package]]
@@ -700,7 +700,7 @@ wheels = [
 
 [[package]]
 name = "knowit"
-version = "0.9.0"
+version = "0.9.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "babelfish" },
@@ -709,9 +709,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "trakit" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3d/3b/d532e18afb1868cefd78674c43f093e061c5fbd772f5e29a476b157f4f5b/knowit-0.9.0.tar.gz", hash = "sha256:e9f426add470cfc8413dedec5604fba28fe4e5e3800626af7521fb892808ce0b", size = 432232, upload-time = "2026-12-27T09:04:25.87Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7c/d6/885c5887899b03c4afc89aa79b4857dd1958921b1eb4954ab6517f2862e4/knowit-0.9.1.tar.gz", hash = "sha256:2692d831826fe17ac55f78f6b3797f1575e30b5a4379a748ae32057473ced683", size = 429135, upload-time = "2026-12-31T07:59:25.161Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a0/20/37590eb84385a44510d3742b926bd2f6106af706e65473ea1b1242478520/knowit-0.9.0-py3-none-any.whl", hash = "sha256:1eb4107d988994ba0fd40c861f7cb67ff4d6762c717c2cce62353acd539989c7", size = 64006, upload-time = "2026-12-27T09:04:24.931Z" },
+    { url = "https://files.pythonhosted.org/packages/bd/d1/4c180341f341cd6d9f06dba0c8558db6b30237c7cd6554ff43573387aca6/knowit-0.9.1-py3-none-any.whl", hash = "sha256:696f4f19ee2fa27931c708ab7b1b6473fd89c7da9ff2b5b8b0663443f5218a38", size = 64293, upload-time = "2026-12-31T07:59:24.023Z" },
 ]
 
 [[package]]
@@ -1660,15 +1660,15 @@ wheels = [
 
 [[package]]
 name = "trakit"
-version = "0.7.1"
+version = "0.7.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "babelfish" },
     { name = "rebulk" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/79/ec/07ebeeed4aa0c5b65c1be3a8a85b209e37bdf65601a9f3d63c46fbb0162b/trakit-0.7.1.tar.gz", hash = "sha256:43e53b52a678ae996a76302be126c0ad93036254edc9c535a8d740d38767cc70", size = 49207, upload-time = "2026-12-26T17:02:46.366Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c2/29/c8b7710006e11b2d78b210e4f73401d48ab361a27b1fb39ac2fa915db6c4/trakit-0.7.2.tar.gz", hash = "sha256:ab10d954ba6a1c11178497e7fc08662049f15ec3da0d792ed1d012ad23326f46", size = 49889, upload-time = "2026-12-31T06:29:29.378Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/66/25/a8b5f59aefb2d11a2d8d953740b953da1c86cedb96c3f04672352f065536/trakit-0.7.1-py3-none-any.whl", hash = "sha256:95aab5eae1ccfc81f880f0b88ce6cd05da9191a691601367c40a89da165aa9d0", size = 25306, upload-time = "2026-12-26T17:02:45.652Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/cc/24dda61eebe6115694b3c162937e9ebb36f1dfb2e34a3d1fd4e7f8c3f06e/trakit-0.7.2-py3-none-any.whl", hash = "sha256:51c437361875abc056873dde709d93f5a4b9b8bba23b46cfe6318a7bfd5e148e", size = 25976, upload-time = "2026-12-31T06:29:28.474Z" },
 ]
 
 [[package]]
@@ -1699,7 +1699,7 @@ wheels = [
 
 [[package]]
 name = "typer"
-version = "0.32.0"
+version = "0.35.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-doc" },
@@ -1708,9 +1708,9 @@ dependencies = [
     { name = "rich" },
     { name = "shellingham" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/db/3b/e883abe2e756762a2ba92de4e9f469d350c58889be5403ed33c701d1a78c/typer-0.32.0.tar.gz", hash = "sha256:67415ea9f7c270938ffd3957b026845e4b98127537d731d78f6a71f84f4417a4", size = 216540, upload-time = "2026-12-30T09:55:49.373Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0e/4e/d076a521b10ef43deaaeb1ad9a8e43e426bfe5d1afe7d9034d2803ee647d/typer-0.35.0.tar.gz", hash = "sha256:05d30e1894cb77b5df7f29c62daa427e9135d4e926e836eac1a50fca8cb915d1", size = 221285, upload-time = "2026-12-31T00:30:48.136Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1d/88/8ed2c43b269f78ad0bc7537d2ec65492f71fafae2b1569a040895e5a626a/typer-0.32.0-py3-none-any.whl", hash = "sha256:25b1bb0fc2be6150c178fbb2a81af132e661b0778869a565160aa6224c132105", size = 125012, upload-time = "2026-12-30T09:55:47.606Z" },
+    { url = "https://files.pythonhosted.org/packages/44/b5/7049c6c34a47875a6d5860ed395a4750f1ca8bbacb9b95b9eb1cc184e236/typer-0.35.0-py3-none-any.whl", hash = "sha256:4c7dfb45d9c21c77873d92bbe2f43d0f13d32a5ecfe4c4ba9fa54c287ecd640e", size = 127352, upload-time = "2026-12-31T00:30:46.599Z" },
 ]
 
 [[package]]
