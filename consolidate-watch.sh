@@ -11,11 +11,29 @@ ROOT="$MEDIA_ROOT"
 SCRIPT="$MEDIA_STACK_ROOT/consolidate-subs.py"
 LOG="$VAR_LOG/consolidate-watch.log"
 COOLDOWN=15
+MAX_JOBS=3  # pipeline runs at once; more and audio normalization hits its ffmpeg timeout
 STATE_DEBOUNCE_DIR="$VAR_RUN/consolidate-watch-debounce"
-mkdir -p "$STATE_DEBOUNCE_DIR"
+SLOT_DIR="$VAR_RUN/consolidate-watch-slots"  # not the debounce dir: lock files must not be deleted
+mkdir -p "$STATE_DEBOUNCE_DIR" "$SLOT_DIR"
 find "$STATE_DEBOUNCE_DIR" -type f -mmin +1440 -delete 2>/dev/null || true  # markers matter for 60 s only
 
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
+
+# Blocks until one of MAX_JOBS flocks is free and leaves it open on $slot_fd (released when the
+# calling subshell exits, however it dies); $slot_out is that slot's output file.
+take_slot() {
+    local i waited=0
+    while true; do
+        for ((i = 1; i <= MAX_JOBS; i++)); do
+            exec {slot_fd}>"$SLOT_DIR/slot$i.lock"
+            flock -n "$slot_fd" && { slot_out="$SLOT_DIR/slot$i.out"; return 0; }
+            exec {slot_fd}>&-
+        done
+        [ "$waited" -eq 0 ] && log "waiting for a free slot: $1"
+        waited=1
+        sleep 5
+    done
+}
 
 trigger() {
     local video="$1" reason="$2"
@@ -31,15 +49,19 @@ trigger() {
     (
         sleep "$COOLDOWN"
         [ -f "$video" ] || exit 0
+        take_slot "$video"
+        [ -f "$video" ] || exit 0  # from here on: the file may have been replaced while waiting
         local s1 s2
         s1=$(stat -c %s "$video" 2>/dev/null || echo 0)
         sleep 5
         s2=$(stat -c %s "$video" 2>/dev/null || echo 0)
         [ "$s1" != "$s2" ] && { log "still writing, skip: $video"; exit 0; }
-        local out
-        out=$(python3 "$SCRIPT" "$video" 2>&1 | tail -1)
-        log "[$reason] $out"
-    ) &
+        # Output to a file, not a pipe, and no slot fd in the job: anything it leaves running
+        # must not keep the slot held.
+        rm -f "${slot_out:?}"  # a new file, so a straggler from the previous run cannot write into it
+        (exec {slot_fd}>&-; exec python3 "$SCRIPT" "$video") >"$slot_out" 2>&1
+        log "[$reason] $(tail -1 "$slot_out")"
+    ) </dev/null &  # stdin is otherwise the event pipe, which ffmpeg would read
 }
 
 log "watcher start: ROOT=$ROOT"
