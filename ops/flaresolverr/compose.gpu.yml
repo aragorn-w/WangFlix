@@ -1,0 +1,14 @@
+# Optional overlay: run FlareSolverr with an Intel or AMD GPU (why: see the Dockerfile).
+# Enable it with COMPOSE_FILE and RENDER_GID in .env; see .env.example.
+services:
+  flaresolverr:
+    build: ops/flaresolverr
+    image: flaresolverr-gpu
+    pull_policy: never  # local only: build it when missing, never look for it on a registry
+    devices:
+    - ${SOLVER_RENDER_NODE:-/dev/dri/renderD128}
+    group_add:
+    - "${RENDER_GID:?RENDER_GID missing, see .env.example}"
+    labels:
+    # Built locally, so Watchtower cannot update it: `docker compose build --pull flaresolverr`.
+    - com.centurylinklabs.watchtower.enable=false

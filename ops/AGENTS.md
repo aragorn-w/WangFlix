@@ -20,6 +20,6 @@ Drift between live state and these snapshots is the most common way agents silen
 ## Replication
 
 1. `cp ../.env.example ../.env`, fill values.
-2. `docker compose -f ../docker-compose.yml up -d`, and `uv sync` in the repo root (creates `.venv`, which the rendered crontab and unit put first on `PATH`; do this BEFORE step 3).
+2. `docker compose up -d` in the repo root (no `-f`: that would ignore `COMPOSE_FILE` in `.env`), and `uv sync` in the repo root (creates `.venv`, which the rendered crontab and unit put first on `PATH`; do this BEFORE step 3).
 3. `bash ops/install.sh` (dry-run preview), then `bash ops/install.sh --apply` (renders the placeholders, then `crontab` + `sudo install`s cron, systemd and logrotate).
 4. `bash ../preflight.sh && bash ../healthcheck.sh`: both should exit 0.
