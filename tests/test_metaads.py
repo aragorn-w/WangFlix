@@ -3588,8 +3588,11 @@ def test_an_editor_that_makes_the_file_grow_is_killed_at_once_and_the_run_is_a_f
     grown = tiny.stat().st_size - size
     assert 4 <= grown <= (400 if repeat else 4)                            # the damage is what was written before the kill
     assert editor.exit_status() is None                                    # it never got to the end: it was killed
-    with pytest.raises(ProcessLookupError):
-        os.killpg(editor.wait_ready(), 0)                                  # and so was everything it started
+    group, deadline = editor.wait_ready(), time.monotonic() + 5
+    with pytest.raises(ProcessLookupError):                                # and so was everything it started: its orphaned
+        while time.monotonic() < deadline:                                 # `sleep` stays visible until init reaps it
+            os.killpg(group, 0)
+            time.sleep(0.01)
     assert tiny.stat().st_mtime_ns == OLD_MTIME_NS and result.mtime_restored
 
 
